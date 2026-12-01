@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CampusGuard | Fire Safety Management</title>
+<style>
+:root{--bg:#0b1220;--panel:#111b2d;--panel2:#162238;--line:#26354d;--text:#eef4ff;--muted:#91a2bd;--red:#ff4d5e;--green:#2ed39a;--amber:#ffbf4a;--blue:#65a7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#182944 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#0d1626;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ff5a66,#b91c35);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 25px #ff4d5e33}
+.brand strong{display:block;font-size:16px;letter-spacing:.5px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.5px}
+.nav-label{color:#71829c;font-size:10px;letter-spacing:1.8px;font-weight:800;padding:0 12px;margin-bottom:-12px}
+nav{display:grid;gap:6px}.nav-btn{background:transparent;color:#a8b6cb;padding:12px;border-radius:10px;text-align:left;display:flex;gap:12px;align-items:center;transition:.2s}.nav-btn:hover,.nav-btn.active{background:#1a2940;color:#fff}.nav-btn.active{box-shadow:inset 3px 0 var(--red)}.nav-btn .ico{width:22px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto;border:1px solid var(--line);background:#111d30;border-radius:14px;padding:15px}.side-bottom strong{font-size:13px}.side-bottom p{font-size:12px;color:var(--muted);line-height:1.5}.online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 9px #2ed39a88}
+main{padding:28px clamp(16px,3vw,38px);min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px;flex-wrap:wrap}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.8px;font-weight:800}.topbar h1{font-size:clamp(23px,3vw,31px);margin:7px 0 0;letter-spacing:-.7px}.top-actions{display:flex;align-items:center;gap:10px}.clock{text-align:right;color:var(--muted);font-size:12px;line-height:1.7}.clock strong{display:block;color:var(--text);font-size:15px}.btn{border-radius:10px;padding:11px 14px;font-weight:700;transition:.2s;display:inline-flex;gap:8px;align-items:center;justify-content:center}.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.btn-red{background:var(--red);color:#fff;box-shadow:0 7px 20px #ff4d5e22}.btn-quiet{background:#1b2a40;color:#d9e5f8;border:1px solid var(--line)}.btn-green{background:#153e37;color:#71edc0;border:1px solid #236557}.btn-amber{background:#45351d;color:#ffd17c;border:1px solid #765729}
+.notice{display:flex;gap:12px;align-items:center;padding:13px 16px;background:#2a1a25;border:1px solid #64303b;border-radius:13px;margin-bottom:22px;color:#ffc5ca;font-size:13px}.notice b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel{background:linear-gradient(145deg,#131f33,#101a2b);border:1px solid var(--line);border-radius:16px}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#1d2c43;font-size:17px}.stat-num{font-size:30px;font-weight:800;letter-spacing:-1px;margin:15px 0 5px}.stat-sub{font-size:11px;color:var(--muted)}.good{color:var(--green)}.warn{color:var(--amber)}.danger{color:var(--red)}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,.85fr);gap:18px;margin-bottom:18px}.panel{padding:20px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.panel h2{font-size:16px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:5px}.pill{border-radius:30px;padding:6px 9px;font-size:10px;font-weight:800;letter-spacing:.5px;background:#14382f;color:#6ce5b8}.campus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.building{padding:15px;border:1px solid var(--line);border-radius:13px;background:#121f32;transition:.2s}.building:hover{border-color:#506681;transform:translateY(-2px)}.building-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.building-emoji{font-size:22px}.status-dot{width:8px;height:8px;background:var(--green);border-radius:50%}.building h3{font-size:13px;margin:0 0 6px}.building p{font-size:11px;color:var(--muted);margin:0 0 12px}.building-foot{font-size:10px;color:var(--green);display:flex;justify-content:space-between;gap:5px}
+.sensor-list{display:grid;gap:10px}.sensor{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#121f32}.sensor-symbol{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#202d43;font-size:18px}.sensor-info{flex:1;min-width:0}.sensor-info strong{font-size:12px;display:block}.sensor-info small{color:var(--muted);font-size:10px;display:block;margin-top:4px}.sensor-value{font-size:12px;font-weight:800}.section-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-row h2{font-size:16px;margin:0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8294af;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:12px 10px;border-bottom:1px solid var(--line)}td{padding:14px 10px;border-bottom:1px solid #202e43;font-size:12px}tbody tr:last-child td{border-bottom:0}.status{font-size:10px;padding:5px 8px;border-radius:20px;font-weight:800}.status.normal{background:#153c34;color:#6ce5b8}.status.attention{background:#45351d;color:#ffd17c}.status.alert{background:#4b202a;color:#ff9ba5}.activity{display:grid;gap:14px}.activity-item{display:flex;gap:12px;align-items:flex-start}.activity-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#1c2c42;flex-shrink:0}.activity-item strong{font-size:12px}.activity-item p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.5}.activity-item time{display:block;color:#71839e;font-size:10px;margin-top:5px}
+.page{display:none}.page.active{display:block}
+.footer{margin-top:30px;padding:28px 26px 18px;background:linear-gradient(145deg,#111d30,#0d1728);border:1px solid var(--line);border-radius:18px;color:var(--muted)}
+.footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:28px;padding-bottom:24px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-brand-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff5a66,#b91c35);display:grid;place-items:center;font-size:20px}
+.footer-brand strong{display:block;color:var(--text);font-size:15px;letter-spacing:.4px}
+.footer-brand small{font-size:9px;letter-spacing:1.4px;color:var(--muted)}
+.footer-about p{font-size:11px;line-height:1.8;margin:0;max-width:290px}
+.footer h3{font-size:11px;color:var(--text);letter-spacing:1px;text-transform:uppercase;margin:5px 0 14px}
+.footer-links{display:grid;gap:10px}
+.footer-links a{font-size:11px;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--blue)}
+.footer-contact p{font-size:11px;line-height:1.8;margin:0 0 7px}
+.footer-bottom{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px}
+.footer-bottom strong{color:#dce7f8;font-weight:700}
+.toast{position:fixed;right:22px;bottom:22px;background:#182940;border:1px solid #3b536e;padding:14px 18px;border-radius:12px;box-shadow:0 10px 35px #0005;max-width:340px;z-index:10;display:none;font-size:13px}.toast.show{display:block;animation:up .25s ease}@keyframes up{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#030814c9;z-index:20;place-items:center;padding:20px}.modal-backdrop.show{display:grid}.modal{width:min(460px,100%);background:#121f32;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 25px 80px #0008}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+.emergency-banner{display:none;background:#4b202a;border:1px solid #ff4d5e;border-radius:13px;padding:16px;margin-bottom:18px;animation:pulse 1.5s infinite}.emergency-banner.show{display:block}@keyframes pulse{50%{box-shadow:0 0 0 5px #ff4d5e14}}.emergency-banner strong{color:#ffb2b9}.emergency-banner p{margin:6px 0 0;font-size:12px;color:#ffd8db}
+input,select{background:#0c1728;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;outline:none;width:100%}label{font-size:12px;color:#aebbd0;display:grid;gap:7px;margin:12px 0}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}.campus{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}\n@media(max-width:700px){.footer{padding:22px 17px 16px}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}\n@media(max-width:420px){.footer-main{grid-template-columns:1fr}.footer-bottom{flex-direction:column}}\n@media(max-width:700px){.layout{grid-template-columns:1fr}aside{padding:14px;gap:14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px}nav{display:flex;overflow:auto}.nav-label,.side-bottom{display:none}.nav-btn{white-space:nowrap;padding:10px}.nav-btn .ico{width:auto}.topbar{align-items:flex-start}.top-actions{width:100%;justify-content:space-between}.campus{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:14px}.stat-num{font-size:25px}main{padding:20px 14px}.panel{padding:15px}}
+@media(max-width:390px){.campus{grid-template-columns:1fr}.stats{gap:9px}.stat-num{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-icon">🔥</div><div><strong>CampusGuard</strong><small>FIRE SAFETY SYSTEM</small></div></div>
+  <div class="nav-label">MAIN MENU</div>
+  <nav>
+    <button class="nav-btn active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
+    <button class="nav-btn" data-page="sensors"><span class="ico">◉</span> Sensors & Zones</button>
+    <button class="nav-btn" data-page="alerts"><span class="ico">♢</span> Alert History</button>
+    <button class="nav-btn" data-page="safety"><span class="ico">✚</span> Safety Center</button>
+  </nav>
+  <div class="nav-label">SYSTEM</div>
+  <nav>
+    <button class="nav-btn" id="testAlarmNav"><span class="ico">♨</span> Test Alarm</button>
+    <button class="nav-btn" id="settingsNav"><span class="ico">⚙</span> Settings</button>
+  </nav>
+  <div class="side-bottom"><div><span class="online-dot"></span><strong>Demo system online</strong></div><p>Interface simulation only. No physical fire sensors are connected.</p></div>
+</aside>
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow">COLLEGE SAFETY OPERATIONS</div><h1 id="pageTitle">Fire Safety Dashboard</h1></div>
+    <div class="top-actions"><div class="clock"><strong id="clock">--:--:--</strong><span id="date">Loading date…</span></div><button class="btn btn-red" id="triggerBtn">🔥 Trigger Demo Alert</button></div>
+  </header>
+  <div class="emergency-banner" id="emergencyBanner"><strong>⚠ DEMO FIRE ALERT — <span id="alertLocation">Science Laboratory</span></strong><p>Simulated alert active. Follow your institution's real emergency plan in an actual emergency.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-quiet" id="ackBtn">✓ Acknowledge</button><button class="btn btn-red" id="resetBtn">↻ Reset Demo</button></div></div>
+
+  <section class="page active" id="page-dashboard">
+    <div class="stats">
+      <div class="stat"><div class="stat-top">Monitored Zones <span class="stat-icon">⌂</span></div><div class="stat-num" id="zonesCount">06</div><div class="stat-sub"><span class="good">●</span> Campus zones configured</div></div>
+      <div class="stat"><div class="stat-top">Sensors Online <span class="stat-icon">◉</span></div><div class="stat-num" id="sensorCount">24<span style="font-size:15px;color:#91a2bd"> / 24</span></div><div class="stat-sub"><span class="good">● All responding</span></div></div>
+      <div class="stat"><div class="stat-top">Active Alerts <span class="stat-icon">♢</span></div><div class="stat-num danger" id="activeCount">00</div><div class="stat-sub" id="alertSub">No active demo alerts</div></div>
+      <div class="stat"><div class="stat-top">System Status <span class="stat-icon">✓</span></div><div class="stat-num good" id="systemStatus" style="font-size:24px">NORMAL</div><div class="stat-sub">Demo environment running</div></div>
+    </div>
+    <div class="content-grid">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Campus Zone Overview</h2><div class="sub">Select a building to inspect its simulated status</div></div><span class="pill">● LIVE DEMO</span></div>
+        <div class="campus" id="campusGrid"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h2>Sensor Monitor</h2><div class="sub">Latest simulated readings</div></div><button class="btn btn-quiet" id="refreshBtn">↻ Refresh</button></div>
+        <div class="sensor-list" id="sensorList"></div>
+      </div>
+    </div>
+    <div class="content-grid">
+      <div class="panel"><div class="section-row"><h2>Recent Alert Log</h2><button class="btn btn-quiet" data-goto="alerts">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Event</th><th>Zone</th><th>Time</th><th>Status</th></tr></thead><tbody id="recentTable"></tbody></table></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>System Activity</h2><div class="sub">Recent demo events</div></div></div><div class="activity" id="activityList"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-sensors">
+    <div class="panel"><div class="panel-head"><div><h2>Sensors & Zones</h2><div class="sub">Inspect all configured campus zones and sample sensor readings.</div></div><button class="btn btn-quiet" id="refreshSensors">↻ Refresh readings</button></div><div class="table-wrap"><table><thead><tr><th>Zone</th><th>Sensor ID</th><th>Type</th><th>Temperature</th><th>Smoke level</th><th>Status</th><th>Action</th></tr></thead><tbody id="sensorTable"></tbody></table></div></div>
+  </section>
+  <section class="page" id="page-alerts">
+    <div class="panel"><div class="panel-head"><div><h2>Alert History</h2><div class="sub">All simulated events generated during this session.</div></div><button class="btn btn-quiet" id="exportBtn">⇩ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Event ID</th><th>Event</th><th>Zone</th><th>Time</th><th>Status</th></tr></thead><tbody id="allAlertsTable"></tbody></table></div></div>
+  </section>
+  <section class="page" id="page-safety">
+    <div class="content-grid">
+      <div class="panel"><div class="panel-head"><div><h2>Emergency Response Guide</h2><div class="sub">General reminders for a college safety project.</div></div></div>
+        <div class="activity">
+          <div class="activity-item"><div class="activity-icon">1</div><div><strong>Raise the alarm</strong><p>Activate the nearest approved alarm and notify campus emergency staff.</p></div></div>
+          <div class="activity-item"><div class="activity-icon">2</div><div><strong>Evacuate safely</strong><p>Use marked exit routes and stairs. Do not use elevators during a fire.</p></div></div>
+          <div class="activity-item"><div class="activity-icon">3</div><div><strong>Assist without risk</strong><p>Help others only when safe; do not re-enter a building to retrieve belongings.</p></div></div>
+          <div class="activity-item"><div class="activity-icon">4</div><div><strong>Call emergency services</strong><p>In India, call 112 for emergency assistance. Follow official instructions.</p></div></div>
+          <div class="activity-item"><div class="activity-icon">5</div><div><strong>Report at assembly point</strong><p>Remain outside and tell responders if someone may still be inside.</p></div></div>
+        </div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>Emergency Contacts</h2><div class="sub">Confirm campus-specific contacts with your college.</div></div></div>
+        <div class="sensor-list">
+          <div class="sensor"><div class="sensor-symbol">☎</div><div class="sensor-info"><strong>India Emergency Number</strong><small>Police / Fire / Medical emergency</small></div><div class="sensor-value">112</div></div>
+          <div class="sensor"><div class="sensor-symbol">🏫</div><div class="sensor-info"><strong>College Security Office</strong><small>Replace with your college contact</small></div><div class="sensor-value">Add contact</div></div>
+          <div class="sensor"><div class="sensor-symbol">🧑‍🏫</div><div class="sensor-info"><strong>Safety Coordinator</strong><small>Replace with authorized contact</small></div><div class="sensor-value">Add contact</div></div>
+        </div>
+        <p class="sub" style="line-height:1.7;margin-top:16px">This page is educational guidance, not a substitute for official campus procedures or trained emergency responders.</p>
+      </div>
+    </div>
+  </section>
+  <section class="page" id="page-settings">
+    <div class="panel"><div class="panel-head"><div><h2>Project Settings</h2><div class="sub">Personalize the dashboard for your college presentation.</div></div></div>
+      <label>College / Institution Name<input id="collegeName" placeholder="e.g. ABC College of Science"></label>
+      <label>Project presenter name<input id="presenterName" placeholder="Enter your name"></label>
+      <label>Demo alert zone<select id="alertZoneSelect"><option>Science Laboratory</option><option>Main Library</option><option>Computer Lab</option><option>Admin Block</option><option>Auditorium</option><option>Hostel Block</option></select></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-red" id="saveSettings">Save settings</button><button class="btn btn-quiet" id="clearLog">Clear demo history</button></div>
+      <p class="sub" id="settingsSummary" style="margin-top:18px">Settings apply to this browser session.</p>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-about">
+        <div class="footer-brand"><div class="footer-brand-icon">🔥</div><div><strong>CampusGuard</strong><small>FIRE SAFETY SYSTEM</small></div></div>
+        <p>A campus-focused fire safety dashboard designed to bring zone monitoring, sensor insights and alert activity together in one clear interface.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="#" data-goto="dashboard">Dashboard</a>
+          <a href="#" data-goto="sensors">Sensors &amp; Zones</a>
+          <a href="#" data-goto="alerts">Alert History</a>
+          <a href="#" data-goto="safety">Safety Center</a>
+        </div>
+      </div>
+      <div>
+        <h3>Resources</h3>
+        <div class="footer-links">
+          <a href="#" data-goto="safety">Emergency Guide</a>
+          <a href="#" data-goto="settings">Project Settings</a>
+          <a href="https://112.gov.in/" target="_blank" rel="noopener noreferrer">India Emergency Services</a>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <h3>Campus Safety</h3>
+        <p>Keep your campus safety information organized and accessible.</p>
+        <p><strong>Emergency assistance: 112</strong></p>
+        <p>For real emergencies, follow your institution's official procedures.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footerYear">2026</span> <strong>CampusGuard</strong>. All rights reserved.</span>
+      <span>COLLEGE FIRE SAFETY PROJECT</span>
+    </div>
+  </footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h2 id="modalTitle">Confirm action</h2><p id="modalText">Are you sure?</p><div class="modal-actions"><button class="btn btn-quiet" id="modalCancel">Cancel</button><button class="btn btn-red" id="modalConfirm">Confirm</button></div></div></div>
+<script>
+const zones=[
+ {name:'Science Laboratory',short:'Science Lab',icon:'🧪',rooms:8,sensor:'TH-001',temp:24.8,smoke:3},
+ {name:'Main Library',short:'Library',icon:'📚',rooms:5,sensor:'SM-002',temp:23.1,smoke:2},
+ {name:'Computer Lab',short:'Computer Lab',icon:'💻',rooms:4,sensor:'TH-003',temp:25.4,smoke:4},
+ {name:'Admin Block',short:'Admin Block',icon:'🏢',rooms:3,sensor:'SM-004',temp:24.0,smoke:1},
+ {name:'Auditorium',short:'Auditorium',icon:'🎭',rooms:2,sensor:'TH-005',temp:22.9,smoke:2},
+ {name:'Hostel Block',short:'Hostel',icon:'🏠',rooms:2,sensor:'SM-006',temp:26.1,smoke:3}
+];
+let alerts=[],activities=[],activeAlert=null,toastTimer,modalAction=null;
+const $=id=>document.getElementById(id);
+function nowTime(){return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+function stamp(){return new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3000);}
+function addActivity(title,detail){activities.unshift({title,detail,time:nowTime()});activities=activities.slice(0,6);renderActivity();}
+function logEvent(event,zone,status){alerts.unshift({id:'EVT-'+String(Date.now()).slice(-6),event,zone,time:stamp(),status});renderTables();}
+function renderCampus(){
+ $('campusGrid').innerHTML=zones.map((z,i)=>`<button class="building" data-zone="${i}" style="text-align:left;color:inherit"><div class="building-top"><span class="building-emoji">${z.icon}</span><span class="status-dot" style="background:${activeAlert&&activeAlert.zone===z.name?'var(--red)':'var(--green)'}"></span></div><h3>${z.name}</h3><p>${z.rooms} rooms · ${i%2===0?'Thermal':'Smoke'} monitored</p><div class="building-foot"><span>${activeAlert&&activeAlert.zone===z.name?'ALERT ACTIVE':'● NORMAL'}</span><span>View ↗</span></div></button>`).join('');
+ document.querySelectorAll('[data-zone]').forEach(b=>b.addEventListener('click',()=>{const z=zones[+b.dataset.zone];toast(`${z.name}: ${activeAlert&&activeAlert.zone===z.name?'Demo alert active':'Status normal'} · ${z.temp.toFixed(1)}°C · Smoke ${z.smoke}%`);}));
+}
+function renderSensors(){
+ $('sensorList').innerHTML=zones.slice(0,3).map(z=>`<div class="sensor"><div class="sensor-symbol">${z.icon}</div><div class="sensor-info"><strong>${z.name}</strong><small>ID ${z.sensor} · ${z.temp.toFixed(1)}°C</small></div><div class="sensor-value ${activeAlert&&activeAlert.zone===z.name?'danger':'good'}">${activeAlert&&activeAlert.zone===z.name?'ALERT':'NORMAL'}</div></div>`).join('');
+ $('sensorTable').innerHTML=zones.map((z,i)=>`<tr><td>${z.icon} ${z.name}</td><td>${z.sensor}</td><td>${i%2===0?'Temperature':'Smoke'}</td><td>${z.temp.toFixed(1)}°C</td><td>${z.smoke}%</td><td><span class="status ${activeAlert&&activeAlert.zone===z.name?'alert':'normal'}">${activeAlert&&activeAlert.zone===z.name?'ALERT':'NORMAL'}</span></td><td><button class="btn btn-quiet inspect-btn" data-i="${i}">Inspect</button></td></tr>`).join('');
+ document.querySelectorAll('.inspect-btn').forEach(b=>b.onclick=()=>{let z=zones[+b.dataset.i];toast(`${z.name} | ${z.sensor} | Temp ${z.temp}°C | Smoke ${z.smoke}%`);});
+}
+function renderTables(){
+ const rows=alerts.length?alerts.map(a=>`<tr><td>${a.event}</td><td>${a.zone}</td><td>${a.time}</td><td><span class="status ${a.status==='Active'?'alert':a.status==='Acknowledged'?'attention':'normal'}">${a.status}</span></td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:25px">No events yet. Try “Trigger Demo Alert”.</td></tr>';
+ $('recentTable').innerHTML=rows;
+ $('allAlertsTable').innerHTML=alerts.length?alerts.map(a=>`<tr><td>${a.id}</td><td>${a.event}</td><td>${a.zone}</td><td>${a.time}</td><td><span class="status ${a.status==='Active'?'alert':a.status==='Acknowledged'?'attention':'normal'}">${a.status}</span></td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:25px">No alert history yet.</td></tr>';
+}
+function renderActivity(){$('activityList').innerHTML=activities.length?activities.map(a=>`<div class="activity-item"><div class="activity-icon">•</div><div><strong>${a.title}</strong><p>${a.detail}</p><time>${a.time}</time></div></div>`).join(''):'<div class="sub">No activity yet.</div>';}
+function renderAll(){renderCampus();renderSensors();renderTables();renderActivity();$('activeCount').textContent=activeAlert?'01':'00';$('alertSub').textContent=activeAlert?'Demo alert requires attention':'No active demo alerts';$('systemStatus').textContent=activeAlert?'ALERT':'NORMAL';$('systemStatus').className='stat-num '+(activeAlert?'danger':'good');$('emergencyBanner').classList.toggle('show',!!activeAlert);if(activeAlert)$('alertLocation').textContent=activeAlert.zone;}
+function triggerAlert(){if(activeAlert){toast('A demo alert is already active. Acknowledge or reset it first.');return;}const zone=$('alertZoneSelect')?.value||'Science Laboratory';activeAlert={zone,ack:false};zones.find(z=>z.name===zone).temp=58.6;zones.find(z=>z.name===zone).smoke=86;logEvent('DEMO FIRE ALERT',zone,'Active');addActivity('Demo fire alert triggered',`Simulated high smoke/temperature in ${zone}.`);renderAll();toast('Demo alert activated. This is only a simulation.');}
+function acknowledge(){if(!activeAlert)return;activeAlert.ack=true;const a=alerts.find(x=>x.status==='Active');if(a)a.status='Acknowledged';logEvent('ALERT ACKNOWLEDGED',activeAlert.zone,'Acknowledged');addActivity('Alert acknowledged',`Demo alert for ${activeAlert.zone} acknowledged by operator.`);renderAll();toast('Demo alert acknowledged.');}
+function resetAlert(){if(!activeAlert){toast('No active demo alert to reset.');return;}const zone=zones.find(z=>z.name===activeAlert.zone);zone.temp=24.8;zone.smoke=3;const a=alerts.find(x=>x.status==='Active'||x.status==='Acknowledged');if(a)a.status='Resolved';logEvent('DEMO SYSTEM RESET',activeAlert.zone,'Resolved');addActivity('Demo system reset',`Simulated values restored for ${activeAlert.zone}.`);activeAlert=null;renderAll();toast('Demo alert reset. Values restored.');}
+function showModal(title,msg,action){$('modalTitle').textContent=title;$('modalText').textContent=msg;modalAction=action;$('modalBackdrop').classList.add('show');}
+function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const el=$('page-'+page);if(el)el.classList.add('active');const titles={dashboard:'Fire Safety Dashboard',sensors:'Sensors & Zones',alerts:'Alert History',safety:'Safety Center',settings:'Project Settings'};$('pageTitle').textContent=titles[page]||'Fire Safety Dashboard';if(page==='sensors')renderSensors();if(page==='alerts')renderTables();if(page==='settings')$('settingsSummary').textContent=(localStorage.getItem('cgCollege')||'College name not set')+' · '+(localStorage.getItem('cgPresenter')||'Presenter not set');}
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();navigate(b.dataset.goto);}));
+$('triggerBtn').onclick=()=>showModal('Trigger a demo fire alert?','This will simulate an alert for the selected zone and change its sample readings. It does not contact emergency services or operate real equipment.',triggerAlert);
+$('testAlarmNav').onclick=()=>showModal('Run alarm test?', 'Create a clearly labeled simulated alarm event for your presentation.',()=>{if(!activeAlert)triggerAlert();else toast('An alert is already active.');});
+$('settingsNav').onclick=()=>navigate('settings');$('ackBtn').onclick=acknowledge;$('resetBtn').onclick=()=>showModal('Reset demo alert?', 'This clears the active simulated alert and restores sample sensor values.',resetAlert);
+$('modalCancel').onclick=()=>$('modalBackdrop').classList.remove('show');$('modalConfirm').onclick=()=>{const fn=modalAction;$('modalBackdrop').classList.remove('show');if(fn)fn();};$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('show');});
+function refreshReadings(){zones.forEach(z=>{if(!(activeAlert&&activeAlert.zone===z.name)){z.temp=+(22+Math.random()*5).toFixed(1);z.smoke=Math.floor(1+Math.random()*5);}});renderSensors();renderCampus();toast('Simulated sensor readings refreshed.');addActivity('Sensor readings refreshed','Sample readings updated for the demo.');}
+$('refreshBtn').onclick=refreshReadings;$('refreshSensors').onclick=refreshReadings;
+$('saveSettings').onclick=()=>{localStorage.setItem('cgCollege',$('collegeName').value.trim());localStorage.setItem('cgPresenter',$('presenterName').value.trim());toast('Settings saved in this browser.');$('settingsSummary').textContent=(localStorage.getItem('cgCollege')||'College name not set')+' · '+(localStorage.getItem('cgPresenter')||'Presenter not set');addActivity('Project settings saved','Presentation details updated.');};
+$('clearLog').onclick=()=>showModal('Clear demo history?','This removes the alert and activity history for this session.',()=>{alerts=[];activities=[];renderTables();renderActivity();toast('Demo history cleared.');});
+$('exportBtn').onclick=()=>{const rows=[['Event ID','Event','Zone','Time','Status'],...alerts.map(a=>[a.id,a.event,a.zone,a.time,a.status])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='campusguard-alert-history.csv';link.click();URL.revokeObjectURL(url);toast('Alert history exported as CSV.');};
+$('collegeName').value=localStorage.getItem('cgCollege')||'';$('presenterName').value=localStorage.getItem('cgPresenter')||'';
+function updateClock(){$('clock').textContent=nowTime();$('date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});}
+$('footerYear').textContent=new Date().getFullYear();updateClock();setInterval(updateClock,1000);addActivity('System initialized','CampusGuard demo dashboard is ready.');addActivity('Sensor network checked','24 simulated sensors reporting normally.');renderAll();
+</script>
+</body>
+</html>
